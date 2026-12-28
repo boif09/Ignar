@@ -20,7 +20,7 @@ Runner de plataformas para Android, sin conexión y sin mando en pantalla. Ignar
 
 ## Código
 
-- `www/`: el juego. `core.js` tiene la física y las piezas, `levels.js` los niveles de Paseo, `hard.js` los de Reto y los tramos del modo sin fin, `hero.js` el dibujo del personaje, `game.js` el resto del dibujo, los controles y los menús, y `sound.js` el sonido.
+- `www/`: el juego. `core.js` tiene la física y las piezas, `levels.js` los niveles de Paseo, `hard.js` los de Reto y los tramos del modo sin fin, `hero.js` la animación del personaje (sus láminas se recortan con `process_hero.py`), `game.js` el resto del dibujo, los controles y los menús, y `sound.js` el sonido.
 - `android/`: la app que lo envuelve. `bash android/build.sh` genera la APK con el SDK de Android, sin Gradle.
 - `test/`: un programa que resuelve los niveles y mide su dificultad, por ejemplo `node test/reto.js 0`, `node test/levels.js 0` o `node test/endless.js 1`. Los niveles de Reto se componen con `gen.js`, `evolve.js`, `compose.js` y `junta.js`, a partir de `pools.txt`.
 - `process_art.py`: recorta las láminas originales, que no están en el repositorio. Las imágenes ya procesadas están en `www/img`.

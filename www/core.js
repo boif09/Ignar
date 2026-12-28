@@ -67,13 +67,15 @@ function epos(e, t) {
 const BOX = { spike: [.24, .62, 0], hang: [.24, 0, 0], thorn: [.12, .7, .35], saw: [.42, .84, .42], crystal: [.42, .8, 0], beetle: [.42, .72, 0], spiny: [.42, .75, 0], toad: [.4, .75, 0], moth: [.5, .6, .3], ghost: [.42, .95, .45], ring: [1.15, 2.3, 1.15], pad: [.5, .3, 0], big: [.6, 1.1, .5], ember: [.55, .9, .45], check: [.3, 9, 0], door: [.2, 40, 20] };
 const solidAt = (L, s, i, y0, y1) => { const c = L.cols[i]; if (!c) return null; if (c.g !== null && y1 > c.g) return { top: c.g, bot: 1e9 };
   for (const b of c.b) if (y1 > b[0] && y0 < b[1] && !(b[2] && s.cr[b[2]] !== undefined && s.t - s.cr[b[2]] > P.crumble)) return { top: b[0], bot: b[1], id: b[2] }; return null; };
+// ¿la pared que hay justo delante es un paso bajo, de los que se cruzan agachado? Devuelve la altura de su suelo
+function lowGap(L, s) { const x = s.x + s.dir * .12, c = L.cols[Math.floor(x + s.dir * HW)]; if (!c || c.g === null || s.y > c.g + .02 || c.g - s.y > 4.5) return null; return hitSolid(L, s, x, c.g - .001, HS) && !hitSolid(L, s, x, c.g - .001, HL) ? c.g : null; }
 function hitSolid(L, s, x, y, h) { const a = Math.floor(x - HW), z = Math.floor(x + HW); let r = null; for (let i = a; i <= z; i++) { const q = solidAt(L, s, i, y - h, y); if (q && (!r || q.top < r.top)) r = q; } return r; }
 
 const press = (L, s) => { s.hold = true; s.buf = P.buf; };
 const release = (L, s) => { s.hold = false; if (s.low === 1 && s.vy < -P.cut) s.vy = -P.cut; if (s.low === 1) s.low = false; };
 function down(L, s) { s.buf = 0; s.hold = false;
   if (s.gr) { s.sl = P.slide; s.ev.push('slide'); return; }
-  if (s.pl) return; s.pl = true; s.low = false; s.vy = s.jt < .16 ? 38 : P.plunge; s.ev.push('plunge'); }
+  if (s.pl) return; s.pl = true; s.low = false; s.vy = s.jt < .16 || lowGap(L, s) !== null ? 38 : P.plunge; s.ev.push('plunge'); }
 function jump(s, v, low) { s.vy = -v; s.low = low; s.gr = false; s.co = 0; s.buf = 0; s.sl = 0; s.pl = false; }
 
 function step(L, s, sp) {
@@ -88,7 +90,7 @@ function step(L, s, sp) {
   const h = s.sl > 0 ? HL : HS;
   // horizontal
   let nx = s.x + s.dir * v * DT; let q = hitSolid(L, s, nx, s.y - .001, h); s.on = false;
-  if (q) { if (s.vy >= 0 && s.y - q.top < .34 && !hitSolid(L, s, nx, q.top - .001, h)) { s.y = q.top; s.x = nx; } else { s.on = true; if (!s.gr) { s.wl = .1; s.wd = s.dir; if (s.pl) s.pl = false; } } } else s.x = nx;
+  if (q) { if (s.vy >= 0 && s.y - q.top < .34 && !hitSolid(L, s, nx, q.top - .001, h)) { s.y = q.top; s.x = nx; } else { s.on = true; if (!s.gr) { s.wl = .1; s.wd = s.dir; if (s.pl && lowGap(L, s) === null) s.pl = false; } } } else s.x = nx;
   // vertical
   if (s.low === 1 && !s.hold) s.low = false;
   if (s.vy >= 0) s.low = false;
@@ -100,7 +102,7 @@ function step(L, s, sp) {
     for (let i = Math.floor(s.x - HW); i <= Math.floor(s.x + HW); i++) { const c = L.cols[i]; if (c) for (const b of c.b) if (b[2] && b[0] === q.top && s.cr[b[2]] === undefined) { mark(s, 'cr', b[2]); s.ev.push('crack'); } }
   } else if (q && s.vy < 0) { s.vy = 0; s.low = false; }
   else { s.y = ny; if (s.gr) { s.gr = false; } }
-  if (L.strict && s.on && s.gr) { s.st = (s.st || 0) + DT; if (s.st > L.strict) return die(s, 'wall'); } else s.st = 0; // en Reto, pararse contra un muro mata
+  if (L.strict && s.on && s.gr) { s.st = (s.st || 0) + DT; if (s.st > (lowGap(L, s) !== null ? L.strict * 2.5 : L.strict)) return die(s, 'wall'); } else s.st = 0; // en Reto, pararse contra un muro mata
   // cosas
   const c0 = Math.floor(s.x) - 2, top = s.y - h, bot = s.y;
   for (let c = c0; c <= c0 + 4; c++) { const l = L.bx[c]; if (l) for (const e of l) {
