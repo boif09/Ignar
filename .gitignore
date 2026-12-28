@@ -6,3 +6,6 @@ android/build/
 test/shots/
 .claude/
 www/_t.js
+
+# láminas originales: solo en local
+art_raw/
