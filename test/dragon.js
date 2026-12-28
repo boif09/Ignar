@@ -1,0 +1,6 @@
+// ¿Es justo el dragón del modo sin fin? Juega bien varias semillas y mide lo cerca que llega. Uso: node test/dragon.js <semilla> [metros]
+require('../www/core.js'); require('../www/hard.js'); const C = CORE, { solve, fine, act, adv } = require('./solve.js'), seed = +process.argv[2], M = +process.argv[3] || 1500; fine(5, 3);
+const L = C.endless(seed, TIERS, TIER_LEN); L.grow(M + 60); L.end = M; for (let m = M; m < M + 40; m++) (L.bx[m] = L.bx[m] || []).push({ t: 'door', x: m, y: L.cols[m].g ?? 0, id: 1e6 + m });
+const r = solve(L, 0, { ms: 45000 }), s = C.start(L), w = C.chase0(s); let k = 0, min = 99, at = 0, dead = null, near = 0, n = 0; const lows = [];
+while (!s.dead && !s.win && n < 60000) { const t = Math.round(s.t / C.DT); if (k < r.wins.length && t >= r.wins[k].t) act(L, s, r.wins[k++].a); adv(L, s, 1); n++; const e = C.chase(L, w, s, L.tier(s.x)), g = w.far - w.x; if (s.x > 40 && g < min) { min = g; at = s.x; } if (g < 3.6) near++; if (e && !dead) { dead = s.x; break; } }
+const p = L.spans.find(q => q[1] > at); console.log('semilla', seed, dead ? 'COMIDO en ' + dead.toFixed(0) : 'llega a ' + s.x.toFixed(0), 'mínimo', min.toFixed(1), 'en', at.toFixed(0), p && p[2], 'cerca', (100 * near / n).toFixed(1) + '%', s.dead || '');

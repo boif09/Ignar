@@ -137,5 +137,17 @@ function endless(seed, tiers, len) {
     for (; L.n < b.ents.length; L.n++) { const e = b.ents[L.n]; e.id = L.n; const c = Math.floor(e.x); (L.bx[c] = L.bx[c] || []).push(e); } } };
   L.grow(0); return L;
 }
-root.CORE = { endless, DT, HW, HS, HL, P, PIECES, Builder, build, finish, reindex, start, clone, epos, BOX, press, release, down, step, hitSolid };
+/* ---------- el dragón del modo sin fin ----------
+   Avanzar o trepar cuenta como progreso. Sin progreso (muros, rebotes para salir de un agujero, esperas) se acerca; con progreso se le gana terreno
+   poco a poco, hasta la distancia a la que ronda en cada ritmo. */
+const CHASE = { near: 6.6, step: .06, grace: .12, gain: 2.8, calm: .5, bite: 2.4, lose: .7, enter: 3 };
+const chase0 = s => ({ x: s.x - 13, far: s.x, top: s.y, idle: 0, i: 0, v: s.x - 13 });
+function chase(L, w, s, tier) { while (w.i < L.spans.length - 1 && L.spans[w.i][1] <= w.far) w.i++; const sp = L.spans[w.i], shaft = sp && s.x >= sp[0] && (sp[2][0] === 'w' || sp[2][0] === 'q'); // en los pozos hay que ir y volver: ahí casi espera
+  const adv = Math.max(0, s.x - w.far), base = CHASE.near - CHASE.step * tier, gap = w.far - w.x; // distancia antes de este paso
+  if (adv > 0) { w.far = s.x; w.top = s.y; w.idle = 0; } else if (s.y < w.top - .02) { w.top = s.y; w.idle = 0; } else w.idle += DT;
+  if (gap > base + .02) w.x += adv + Math.min(CHASE.enter * DT, gap - base); // llega desde fuera o aprieta al subir el ritmo
+  else if (w.idle > (shaft ? .7 : CHASE.grace)) w.x += (shaft ? CHASE.calm : CHASE.gain) * DT; else if (adv > 0) w.x += Math.max(0, adv - CHASE.lose * DT);
+  w.v = Math.min(w.x, s.x - 1.7); // donde se ve: si vuelves hacia atrás por un rebote te pisa los talones, pero no te come por eso
+  return w.far - w.x < CHASE.bite; }
+root.CORE = { chase, chase0, CHASE, endless, DT, HW, HS, HL, P, PIECES, Builder, build, finish, reindex, start, clone, epos, BOX, press, release, down, step, hitSolid };
 })(typeof window !== 'undefined' ? window : globalThis);

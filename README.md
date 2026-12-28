@@ -16,7 +16,7 @@ Runner de plataformas para Android, sin conexión y sin mando en pantalla. Ignar
 
 - **Reto:** 12 niveles de dificultad creciente, de una sola vez y sin puntos de control. Cuenta los intentos y guarda tu mejor porcentaje. Se pueden practicar con puntos de control.
 - **Paseo:** 12 niveles tranquilos, con puntos de control y un rastro que marca el camino.
-- **Sin fin:** empieza suave y se acelera cada 120 m. Guarda tu récord y tus cinco mejores carreras.
+- **Sin fin:** empieza suave y se acelera cada 120 m. Un dragón te persigue: cada error lo acerca y, si encadenas un buen tramo, le ganas terreno. Guarda tu récord y tus cinco mejores carreras.
 
 ## Código
 
