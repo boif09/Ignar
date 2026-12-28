@@ -1,0 +1,1 @@
+const fs=require('fs');require('../www/core.js');require('../www/levels.js');const{solve}=require('./solve.js');const i=+process.argv[2],d=LEVELS[i],r=solve(CORE.build(d.p,d.v));fs.mkdirSync('test/shots', { recursive: true }); fs.writeFileSync('test/shots/r'+i+'.json',JSON.stringify(r.wins.map(w=>[w.t,w.a])));console.log(i+1,r.ok);

@@ -1,0 +1,4 @@
+// Verifica un nivel (o varios) de principio a fin. Uso: node test/levels.js 0 3 7
+require('../www/core.js'); require('../www/levels.js'); const { solve } = require('./solve.js');
+for (const i of process.argv.slice(2).map(Number)) { const d = LEVELS[i], L = CORE.build(d.p, d.v), t0 = Date.now(), r = solve(L); const w = r.wins.map(q => q.ms).sort((a, b) => a - b); const at = x => (L.spans.find(q => q[1] > x) || [])[2];
+  console.log(String(i + 1).padStart(2), d.n.padEnd(22), r.ok ? 'OK' : 'FALLA en ' + r.at + ' x' + r.x.toFixed(1) + ' (' + r.why + ')', 'dura', ((L.end - 3) / d.v).toFixed(0) + 's', 'pulsa', w.length, 'mín', w[0], 'p10', w[Math.floor(w.length * .1)], 'mediana', w[w.length >> 1], 'justas:', r.wins.filter(q => q.ms < 125).map(q => at(q.x) + q.a[0] + q.ms).join(' '), ((Date.now() - t0) / 1000).toFixed(0) + 's'); }

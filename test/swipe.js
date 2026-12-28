@@ -1,0 +1,3 @@
+// Deslizar real: el dedo baja (salta), y 'lag' pasos después se reconoce el gesto. Ventana útil para túneles y púas.
+require('../www/core.js'); const C = CORE;
+for (const [piece, v] of [['l3', 8], ['l3', 9], ['l5', 9.6], ['l6', 10.2], ['l8', 9.8]]) for (const lag of [4, 8, 12, 18]) { let ok = 0; for (let x0 = 10; x0 < 20; x0 += v / 120 * 2) { const L = C.build('f8 ' + piece + ' f6', v), s = C.start(L); s.x = x0; let n = 0; C.press(L, s); while (!s.dead && !s.win && s.x < 31 && n < 900) { if (n === lag) C.down(L, s); C.step(L, s); n++; if (s.on) break; } if (s.x >= 30 && !s.dead) ok++; } console.log(piece, 'v' + v, 'gesto en', Math.round(lag / .12) + 'ms:', 'ventana', Math.round(ok * 2 / .12) + 'ms'); }

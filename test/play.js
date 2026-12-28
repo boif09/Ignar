@@ -1,0 +1,7 @@
+// Navegador: reproduce la solución de cada nivel con eventos de toque reales sobre el lienzo.
+window.playAll = async function (ids) { const cv = document.querySelector('#c'), out = [], errs = []; addEventListener('error', e => errs.push(e.message)); let id = 1;
+  const ev = (t, y) => (t === 'pointerdown' ? cv : window).dispatchEvent(new PointerEvent(t, { pointerId: id, clientX: 300, clientY: y, bubbles: true, cancelable: true }));
+  for (const i of ids) { const R = _R[i]; BR.paused = true; BR.begin(i); BR.paused = false; while (BR.warm > 0) BR.sim(.05); let k = 0, rel = -1, n = 0; const big = () => BR.L.big.filter(b => BR.s.gone[b] !== undefined).length;
+    while (BR.mode === 'play' && !BR.s.win && BR.deaths === 0 && n < 20000) { const t = Math.round(BR.s.t * 120); if (k < R.length && t >= R[k][0]) { if (rel >= 0) { ev('pointerup', 200); rel = -1; } const a = R[k++][1]; if (a === 'down') { ev('pointerdown', 150); BR.s.buf = 0; ev('pointermove', 200); ev('pointerup', 200); } else { ev('pointerdown', 200); rel = a === 'tap' ? 7 : a === 'mid' ? 24 : 9999; } } BR.sim(1 / 120); n++; if (rel > 0 && --rel === 0) { ev('pointerup', 200); rel = -1; } if (n % 400 === 0) { BR.frame(0); await new Promise(r => setTimeout(r)); } }
+    out.push([i + 1, BR.s.win ? 'meta' : 'cae x' + BR.s.x.toFixed(1), 'ascuas ' + BR.s.got, 'grandes ' + big()]); if (BR.s.win) { while (BR.mode === 'play') BR.sim(.05); } }
+  return { out, errs, ui: document.querySelector('#ui').innerText }; };

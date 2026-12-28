@@ -1,0 +1,8 @@
+# clave de firma: nunca se publica
+*.keystore
+firma.local
+android/build/
+*.idsig
+test/shots/
+.claude/
+www/_t.js
