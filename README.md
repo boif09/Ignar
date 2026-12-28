@@ -12,13 +12,17 @@ Runner de plataformas para Android, sin conexión y sin mando en pantalla. Ignar
 - **Tocar contra una pared:** rebotar.
 - **Deslizar hacia abajo:** golpear en picado en el aire, o deslizarse por el suelo.
 
-Tiene 12 niveles y un modo sin fin.
+## Modos
+
+- **Reto:** 12 niveles de dificultad creciente, de una sola vez y sin puntos de control. Cuenta los intentos y guarda tu mejor porcentaje. Se pueden practicar con puntos de control.
+- **Paseo:** 12 niveles tranquilos, con puntos de control y un rastro que marca el camino.
+- **Sin fin:** empieza suave y se acelera cada 120 m. Guarda tu récord y tus cinco mejores carreras.
 
 ## Código
 
-- `www/`: el juego. `core.js` tiene la física y las piezas, `levels.js` los niveles, `game.js` el dibujo, los controles y los menús, y `sound.js` el sonido.
+- `www/`: el juego. `core.js` tiene la física y las piezas, `levels.js` los niveles de Paseo, `hard.js` los de Reto y los tramos del modo sin fin, `hero.js` el dibujo del personaje, `game.js` el resto del dibujo, los controles y los menús, y `sound.js` el sonido.
 - `android/`: la app que lo envuelve. `bash android/build.sh` genera la APK con el SDK de Android, sin Gradle.
-- `test/`: un programa que resuelve los niveles, por ejemplo `node test/levels.js 0` o `node test/endless.js 1`.
+- `test/`: un programa que resuelve los niveles y mide su dificultad, por ejemplo `node test/reto.js 0`, `node test/levels.js 0` o `node test/endless.js 1`. Los niveles de Reto se componen con `gen.js`, `evolve.js`, `compose.js` y `junta.js`, a partir de `pools.txt`.
 - `process_art.py`: recorta las láminas originales, que no están en el repositorio. Las imágenes ya procesadas están en `www/img`.
 
 Para jugar en el ordenador: `python -m http.server --directory www`.

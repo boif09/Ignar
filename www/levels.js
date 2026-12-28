@@ -20,7 +20,4 @@ root.LEVELS = [
   { n: 'Campanas mudas', z: 3, v: 9.4, p: 'f6 k3 f4 e2 f3 p5 f4 r3 f4 h2 f3 v3 f3 o3 f4 w8 f4 m3 f4 t2 f3 C f3 c4 f3 k3 f4 j6 f3 b3 f3 r3 f4 l8 f3 s3 f3 o3 f4 p5 f4 e2 f3 C f3 w8 f3 v3 f3 m3 f3 k3 f4 d5 f3 h2 f3 r3 f3 j6 f3 t2 f3 o3 f4 p5 f4 k2 f5' },
   { n: 'Lo que queda de luz', z: 3, v: 9.8, p: 'f6 r3 f4 k3 f4 w8 f3 v3 f3 p5 f4 e2 f3 o3 f4 m3 f3 h2 f3 j6 f3 s3 f3 k3 f4 C f3 c4 f3 r3 f3 t2 f3 w8 f3 d5 f3 k3 f3 b3 f3 v3 f3 o3 f4 p5 f3 m3 f3 C f3 j6 f3 k3 f3 h2 f3 r3 f3 w8 f3 e2 f3 l8 f3 s3 f3 p5 f3 v3 f3 o3 f4 m3 f3 k3 f3 r3 f6' }
 ];
-// piezas del modo sin fin, por dificultad (todas verificadas por separado a cada velocidad)
-root.ENDLESS = [ ['s1', 's2', 'g3', 'u2', 'd2', 'l3', 'b1', 'g4', 'o2'], ['s3', 'l5', 'c4', 'h1', 't1', 'p2', 'w5', 'u3', 'g5', 'b2', 'm1', 'o3'], ['h2', 'm2', 'k1', 'r1', 'v1', 'j5', 't2', 'p3', 'w7', 'e1', 'd5'], ['k2', 'r2', 'v2', 'm3', 'j6', 'w8', 'e2', 'b3', 'k3', 'r3'] ];
-root.ENDLESS_V = [8.4, 9, 9.6, 10.2];
 })(typeof window !== 'undefined' ? window : globalThis);
